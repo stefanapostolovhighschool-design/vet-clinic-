@@ -11,7 +11,10 @@ public class AppointmentConfiguration : IEntityTypeConfiguration<Appointment>
         builder.Property(a => a.Reason).HasMaxLength(500);
         builder.Property(a => a.DurationMinutes).HasDefaultValue(30);
 
-        builder.HasIndex(a => new { a.VeterinarianId, a.StartsAt });
+        // A vet can have only one scheduled appointment starting at a given time.
+        builder.HasIndex(a => new { a.VeterinarianId, a.StartsAt })
+            .IsUnique()
+            .HasFilter("[Status] = 0");
 
         builder.HasOne(a => a.Pet)
             .WithMany(p => p.Appointments)

@@ -94,6 +94,17 @@ public class VetClinicDbContextModelTests
     }
 
     [Fact]
+    public void Appointment_ScheduledSlotIsUniquePerVeterinarian()
+    {
+        var index = BuildModel().FindEntityType(typeof(Appointment))!
+            .GetIndexes()
+            .Single(i => i.Properties.Select(p => p.Name).SequenceEqual(new[] { nameof(Appointment.VeterinarianId), nameof(Appointment.StartsAt) }));
+
+        Assert.True(index.IsUnique);
+        Assert.Equal("[Status] = 0", index.GetFilter());
+    }
+
+    [Fact]
     public void WorkSchedule_IsUniquePerVeterinarianAndDay()
     {
         var index = BuildModel().FindEntityType(typeof(WorkSchedule))!

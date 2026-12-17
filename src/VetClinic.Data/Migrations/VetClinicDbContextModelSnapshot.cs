@@ -276,7 +276,9 @@ namespace VetClinic.Data.Migrations
 
                     b.HasIndex("PetId");
 
-                    b.HasIndex("VeterinarianId", "StartsAt");
+                    b.HasIndex("VeterinarianId", "StartsAt")
+                        .IsUnique()
+                        .HasFilter("[Status] = 0");
 
                     b.ToTable("Appointments", t =>
                         {
