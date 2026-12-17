@@ -353,6 +353,38 @@ namespace VetClinic.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Medications");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Антибиотик с широк спектър на действие.",
+                            Name = "Амоксицилин"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Нестероидно противовъзпалително и обезболяващо средство.",
+                            Name = "Мелоксикам"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Средство срещу вътрешни паразити (тении).",
+                            Name = "Празиквантел"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Средство срещу бълхи и кърлежи.",
+                            Name = "Фипронил"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "Антибактериално и антипротозойно средство.",
+                            Name = "Метронидазол"
+                        });
                 });
 
             modelBuilder.Entity("VetClinic.Data.Entities.Pet", b =>
@@ -448,6 +480,38 @@ namespace VetClinic.Data.Migrations
                         .IsUnique();
 
                     b.ToTable("Species");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Куче"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Котка"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Птица"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Гризач"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Влечуго"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "Друго"
+                        });
                 });
 
             modelBuilder.Entity("VetClinic.Data.Entities.Vaccination", b =>
@@ -514,6 +578,38 @@ namespace VetClinic.Data.Migrations
                     b.ToTable("Vaccines", t =>
                         {
                             t.HasCheckConstraint("CK_Vaccines_ValidityMonths", "[ValidityMonths] BETWEEN 1 AND 60");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Бяс",
+                            ValidityMonths = 12
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "DHPPi",
+                            ValidityMonths = 12
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Лептоспироза",
+                            ValidityMonths = 12
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Котешка тройна ваксина",
+                            ValidityMonths = 12
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Кучешка кашлица",
+                            ValidityMonths = 12
                         });
                 });
 

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using VetClinic.Data.Entities;
+using VetClinic.Data.Seeding;
 
 namespace VetClinic.Web.Areas.Identity.Pages.Account;
 
@@ -90,6 +91,7 @@ public class RegisterModel : PageModel
         var result = await userManager.CreateAsync(user, Input.Password);
         if (result.Succeeded)
         {
+            await userManager.AddToRoleAsync(user, Roles.Owner);
             logger.LogInformation("New user account created.");
             await signInManager.SignInAsync(user, isPersistent: false);
             return LocalRedirect(returnUrl);

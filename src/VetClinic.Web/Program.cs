@@ -5,12 +5,13 @@ using Microsoft.Extensions.WebEncoders;
 using Microsoft.EntityFrameworkCore;
 using VetClinic.Data;
 using VetClinic.Data.Entities;
+using VetClinic.Data.Seeding;
 
 namespace VetClinic.Web
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -61,6 +62,12 @@ namespace VetClinic.Web
 
             var app = builder.Build();
 
+            using (var scope = app.Services.CreateScope())
+            {
+                await scope.ServiceProvider.GetRequiredService<VetClinicDbContext>().Database.MigrateAsync();
+                await DatabaseSeeder.SeedAsync(scope.ServiceProvider, app.Configuration);
+            }
+
             if (app.Environment.IsDevelopment())
             {
                 app.UseMigrationsEndPoint();
@@ -85,7 +92,7 @@ namespace VetClinic.Web
             app.MapRazorPages()
                 .WithStaticAssets();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }
