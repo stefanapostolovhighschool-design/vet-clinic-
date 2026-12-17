@@ -1,11 +1,13 @@
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.WebEncoders;
 using Microsoft.EntityFrameworkCore;
 using VetClinic.Data;
 using VetClinic.Data.Entities;
 using VetClinic.Data.Seeding;
+using VetClinic.Services;
 
 namespace VetClinic.Web
 {
@@ -57,7 +59,10 @@ namespace VetClinic.Web
             builder.Services.Configure<WebEncoderOptions>(options =>
                 options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic));
 
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddVetClinicServices();
+
+            builder.Services.AddControllersWithViews(options =>
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
             builder.Services.AddRazorPages();
 
             var app = builder.Build();

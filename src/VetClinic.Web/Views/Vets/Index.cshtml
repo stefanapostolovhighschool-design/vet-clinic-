@@ -1,0 +1,51 @@
+@model IReadOnlyList<VetListItem>
+@{
+    ViewData["Title"] = "Нашите лекари";
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Все още няма добавени лекари.</p>
+}
+
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    @foreach (var vet in Model)
+    {
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5 card-title">д-р @vet.FullName</h2>
+                    @if (!string.IsNullOrEmpty(vet.Specialization))
+                    {
+                        <p class="card-subtitle text-muted mb-2">@vet.Specialization</p>
+                    }
+                    @if (!string.IsNullOrEmpty(vet.Bio))
+                    {
+                        <p class="card-text">@vet.Bio</p>
+                    }
+                    <h3 class="h6 mt-3">Работно време</h3>
+                    @if (vet.Schedule.Count == 0)
+                    {
+                        <p class="text-muted small mb-0">Няма въведен график.</p>
+                    }
+                    else
+                    {
+                        <table class="table table-sm mb-0">
+                            <tbody>
+                                @foreach (var day in vet.Schedule)
+                                {
+                                    <tr>
+                                        <td>@DisplayText.Day(day.DayOfWeek)</td>
+                                        <td class="text-end">@DisplayText.Time(day.StartTime) – @DisplayText.Time(day.EndTime)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,8 +1,43 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Начало";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="p-4 p-md-5 mb-4 bg-light rounded-3">
+    <h1 class="display-6 fw-semibold">Ветеринарна клиника VetClinic</h1>
+    <p class="lead mb-4">
+        Записвайте часове при нашите лекари онлайн и следете досието на своя любимец:
+        прегледи, предписани лекарства и предстоящи ваксини.
+    </p>
+    <a class="btn btn-primary btn-lg me-2" asp-controller="Vets" asp-action="Index">Вижте лекарите</a>
+    @if (!(User.Identity?.IsAuthenticated ?? false))
+    {
+        <a class="btn btn-outline-primary btn-lg" asp-area="Identity" asp-page="/Account/Register">Регистрация</a>
+    }
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Онлайн записване</h2>
+                <p class="card-text">Изберете лекар, ден и свободен час според работното време на лекаря.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Електронно досие</h2>
+                <p class="card-text">Всички прегледи, диагнози и предписания на едно място.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Ваксинационен календар</h2>
+                <p class="card-text">Датата на следващата ваксина се изчислява автоматично.</p>
+            </div>
+        </div>
+    </div>
 </div>
