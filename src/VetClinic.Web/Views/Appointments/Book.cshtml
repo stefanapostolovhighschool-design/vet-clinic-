@@ -1,0 +1,96 @@
+@model BookAppointmentViewModel
+@{
+    ViewData["Title"] = "Записване на час";
+    var input = Model.Input;
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+@if (Model.Pets.Count == 0)
+{
+    <div class="alert alert-info">
+        Първо добавете любимец, за да можете да запишете час.
+        <a class="alert-link" asp-controller="Pets" asp-action="Create">Добави любимец</a>
+    </div>
+    return;
+}
+
+<div class="col-lg-8">
+    @* Step 1: choose pet, vet and day. Changing a field reloads the free slots. *@
+    <form method="get" asp-action="Book" class="row g-3 mb-4" id="booking-filter">
+        <div class="col-md-4">
+            <label for="petId" class="form-label">Любимец</label>
+            <select id="petId" name="petId" class="form-select" data-autosubmit>
+                <option value="">— изберете —</option>
+                @foreach (var pet in Model.Pets)
+                {
+                    <option value="@pet.Id" selected="@(pet.Id == input.PetId)">@pet.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="vetId" class="form-label">Ветеринарен лекар</label>
+            <select id="vetId" name="vetId" class="form-select" data-autosubmit>
+                <option value="">— изберете —</option>
+                @foreach (var vet in Model.Vets)
+                {
+                    <option value="@vet.Id" selected="@(vet.Id == input.VeterinarianId)">@vet.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="date" class="form-label">Дата</label>
+            <input id="date" name="date" type="date" class="form-control" data-autosubmit
+                   value="@input.Date?.ToString("yyyy-MM-dd")"
+                   min="@Model.MinDate.ToString("yyyy-MM-dd")" max="@Model.MaxDate.ToString("yyyy-MM-dd")" />
+        </div>
+        <noscript>
+            <div class="col-12"><button type="submit" class="btn btn-outline-primary">Покажи свободните часове</button></div>
+        </noscript>
+    </form>
+
+    @* Step 2: pick a free slot and confirm. *@
+    <form method="post" asp-action="Book">
+        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+        <input type="hidden" name="Input.PetId" value="@input.PetId" />
+        <input type="hidden" name="Input.VeterinarianId" value="@input.VeterinarianId" />
+        <input type="hidden" name="Input.Date" value="@input.Date?.ToString("yyyy-MM-dd")" />
+
+        @if (input.VeterinarianId == 0)
+        {
+            <p class="text-muted">Изберете лекар, за да видите свободните часове.</p>
+        }
+        else if (Model.FreeSlots.Count == 0)
+        {
+            <p class="text-muted">Няма свободни часове за @DisplayText.Date(input.Date) (@DisplayText.Day(input.Date!.Value.DayOfWeek)). Изберете друг ден.</p>
+        }
+        else
+        {
+            <h2 class="h5">Свободни часове за @DisplayText.Date(input.Date) (@DisplayText.Day(input.Date!.Value.DayOfWeek))</h2>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                @foreach (var slot in Model.FreeSlots)
+                {
+                    var id = "slot-" + slot.ToString("HHmm");
+                    <input type="radio" class="btn-check" name="Input.StartsAt" id="@id" autocomplete="off"
+                           value="@slot.ToString("yyyy-MM-ddTHH:mm:ss")" checked="@(slot == input.StartsAt)" />
+                    <label class="btn btn-outline-primary" for="@id">@DisplayText.Time(slot)</label>
+                }
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Reason" class="form-label"></label>
+                <textarea asp-for="Input.Reason" class="form-control" rows="2" maxlength="500"></textarea>
+                <span asp-validation-for="Input.Reason" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Запиши час</button>
+        }
+        <a class="btn btn-link" asp-action="Index">Моите часове</a>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('[data-autosubmit]').forEach(function (field) {
+            field.addEventListener('change', function () { document.getElementById('booking-filter').submit(); });
+        });
+    </script>
+}

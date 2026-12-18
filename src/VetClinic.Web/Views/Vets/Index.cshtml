@@ -45,6 +45,12 @@
                         </table>
                     }
                 </div>
+                @if (!User.IsInRole(VetClinic.Data.Seeding.Roles.Vet) && !User.IsInRole(VetClinic.Data.Seeding.Roles.Admin) && vet.Schedule.Count > 0)
+                {
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a class="btn btn-primary" asp-controller="Appointments" asp-action="Book" asp-route-vetId="@vet.Id">Запиши час</a>
+                    </div>
+                }
             </div>
         </div>
     }

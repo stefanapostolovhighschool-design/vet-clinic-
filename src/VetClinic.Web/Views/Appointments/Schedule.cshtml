@@ -1,0 +1,51 @@
+@model VetScheduleViewModel
+@{
+    ViewData["Title"] = "Моят график";
+}
+
+<h1 class="mb-3">@ViewData["Title"]</h1>
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+    <a class="btn btn-outline-secondary" asp-action="Schedule" asp-route-date="@Model.Date.AddDays(-1).ToString("yyyy-MM-dd")" aria-label="Предишен ден">&larr;</a>
+    <form method="get" asp-action="Schedule" class="d-flex gap-2">
+        <input type="date" name="date" class="form-control" value="@Model.Date.ToString("yyyy-MM-dd")" onchange="this.form.submit()" />
+    </form>
+    <a class="btn btn-outline-secondary" asp-action="Schedule" asp-route-date="@Model.Date.AddDays(1).ToString("yyyy-MM-dd")" aria-label="Следващ ден">&rarr;</a>
+    <a class="btn btn-link" asp-action="Schedule">Днес</a>
+    <span class="ms-md-2 fw-semibold">@DisplayText.Day(Model.Date.DayOfWeek), @DisplayText.Date(Model.Date)</span>
+</div>
+
+@if (Model.Appointments.Count == 0)
+{
+    <p class="text-muted">Няма записани часове за този ден.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Час</th>
+                    <th>Любимец</th>
+                    <th>Собственик</th>
+                    <th>Причина</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model.Appointments)
+                {
+                    <tr>
+                        <td class="text-nowrap">@DisplayText.Time(a.StartsAt) – @DisplayText.Time(a.StartsAt.AddMinutes(a.DurationMinutes))</td>
+                        <td>@a.PetName <span class="text-muted small">(@a.SpeciesName)</span></td>
+                        <td>@a.OwnerName</td>
+                        <td>@(a.Reason ?? "—")</td>
+                        <td><span class="badge @DisplayText.StatusBadge(a.Status)">@DisplayText.Status(a.Status)</span></td>
+                        <td class="text-end text-nowrap"></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

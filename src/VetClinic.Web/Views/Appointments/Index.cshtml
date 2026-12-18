@@ -1,0 +1,51 @@
+@model IReadOnlyList<AppointmentListItem>
+@{
+    ViewData["Title"] = "Моите часове";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0">@ViewData["Title"]</h1>
+    <a class="btn btn-primary" asp-action="Book">Запиши час</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Нямате записани часове.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Дата и час</th>
+                    <th>Любимец</th>
+                    <th>Лекар</th>
+                    <th>Причина</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap">@DisplayText.DateTime(a.StartsAt)</td>
+                        <td>@a.PetName</td>
+                        <td>@a.VeterinarianName</td>
+                        <td>@(a.Reason ?? "—")</td>
+                        <td><span class="badge @DisplayText.StatusBadge(a.Status)">@DisplayText.Status(a.Status)</span></td>
+                        <td class="text-end">
+                            @if (a.Status == AppointmentStatus.Scheduled && a.StartsAt > DateTime.Now)
+                            {
+                                <form asp-action="Cancel" asp-route-id="@a.Id" method="post" data-confirm="Да отменя ли този час?">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Откажи</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

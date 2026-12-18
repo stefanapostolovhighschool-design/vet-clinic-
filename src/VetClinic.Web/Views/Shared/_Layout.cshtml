@@ -31,6 +31,15 @@
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Pets" asp-action="Index">Моите любимци</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Appointments" asp-action="Index">Моите часове</a>
+                            </li>
+                        }
+                        @if (User.IsInRole(VetClinic.Data.Seeding.Roles.Vet))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Appointments" asp-action="Schedule">Моят график</a>
+                            </li>
                         }
                     </ul>
                     <partial name="_LoginPartial" />
