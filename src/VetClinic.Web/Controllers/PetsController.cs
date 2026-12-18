@@ -11,7 +11,7 @@ using VetClinic.Web.Infrastructure;
 
 namespace VetClinic.Web.Controllers;
 
-[Authorize(Roles = Roles.Owner)]
+[Authorize]
 public class PetsController : Controller
 {
     private readonly IPetService petService;
@@ -23,9 +23,24 @@ public class PetsController : Controller
         this.referenceData = referenceData;
     }
 
+    [Authorize(Roles = Roles.Owner)]
     public async Task<IActionResult> Index() =>
         View(await petService.GetByOwnerAsync(User.GetUserId()));
 
+    /// <summary>Medical record: visible to the pet's owner, to vets and to administrators.</summary>
+    public async Task<IActionResult> Details(int id)
+    {
+        var record = await petService.GetRecordAsync(id);
+        var isStaff = User.IsInRole(Roles.Vet) || User.IsInRole(Roles.Admin);
+        if (record is null || (!isStaff && record.OwnerId != User.GetUserId()))
+        {
+            return NotFound();
+        }
+
+        return View(record);
+    }
+
+    [Authorize(Roles = Roles.Owner)]
     public async Task<IActionResult> Create()
     {
         await LoadOptionsAsync();
@@ -33,6 +48,7 @@ public class PetsController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Owner)]
     public async Task<IActionResult> Create(PetInputModel input)
     {
         if (ModelState.IsValid)
@@ -53,6 +69,7 @@ public class PetsController : Controller
         return View(input);
     }
 
+    [Authorize(Roles = Roles.Owner)]
     public async Task<IActionResult> Edit(int id)
     {
         var input = await petService.GetForEditAsync(id, User.GetUserId());
@@ -66,6 +83,7 @@ public class PetsController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Owner)]
     public async Task<IActionResult> Edit(int id, PetInputModel input)
     {
         if (ModelState.IsValid)
@@ -91,6 +109,7 @@ public class PetsController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = Roles.Owner)]
     public async Task<IActionResult> Delete(int id)
     {
         try

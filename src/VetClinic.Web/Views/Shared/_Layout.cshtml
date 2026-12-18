@@ -41,6 +41,12 @@
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Appointments" asp-action="Schedule">Моят график</a>
                             </li>
                         }
+                        @if (User.IsInRole(VetClinic.Data.Seeding.Roles.Admin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="Admin" asp-controller="ReferenceData" asp-action="Index">Номенклатури</a>
+                            </li>
+                        }
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>

@@ -1,0 +1,36 @@
+@model (IReadOnlyList<ReferenceItem> Items, string DeleteAction, string DetailsHeader)
+
+<table class="table table-sm align-middle">
+    <thead>
+        <tr>
+            <th>Име</th>
+            @if (Model.DetailsHeader.Length > 0)
+            {
+                <th>@Model.DetailsHeader</th>
+            }
+            <th class="text-end">Използван</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Name</td>
+                @if (Model.DetailsHeader.Length > 0)
+                {
+                    <td class="small text-muted">@(item.Details ?? "—")</td>
+                }
+                <td class="text-end">@item.UsageCount</td>
+                <td class="text-end">
+                    @if (item.UsageCount == 0)
+                    {
+                        <form asp-action="@Model.DeleteAction" asp-route-id="@item.Id" method="post" data-confirm="Да изтрия ли @item.Name?">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

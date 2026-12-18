@@ -1,0 +1,38 @@
+@model ReferenceDataViewModel
+@{
+    ViewData["Title"] = "Номенклатури";
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+<div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <h2 class="h5">Видове животни</h2>
+        <partial name="_ItemTable" model='(Model.Overview.Species, "DeleteSpecies", "")' />
+        <form asp-action="AddSpecies" method="post" class="d-flex gap-2">
+            <input asp-for="NewSpecies.Name" class="form-control" placeholder="Нов вид" />
+            <button type="submit" class="btn btn-primary">Добави</button>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <h2 class="h5">Ваксини</h2>
+        <partial name="_ItemTable" model='(Model.Overview.Vaccines, "DeleteVaccine", "Валидност")' />
+        <form asp-action="AddVaccine" method="post" class="row g-2">
+            <div class="col-7"><input asp-for="NewVaccine.Name" class="form-control" placeholder="Нова ваксина" /></div>
+            <div class="col-5"><input asp-for="NewVaccine.ValidityMonths" class="form-control" min="1" max="60" title="Валидност в месеци" /></div>
+            <div class="col-12"><button type="submit" class="btn btn-primary">Добави</button></div>
+        </form>
+    </div>
+
+    <div class="col-lg-4">
+        <h2 class="h5">Медикаменти</h2>
+        <partial name="_ItemTable" model='(Model.Overview.Medications, "DeleteMedication", "Описание")' />
+        <form asp-action="AddMedication" method="post" class="row g-2">
+            <div class="col-12"><input asp-for="NewMedication.Name" class="form-control" placeholder="Нов медикамент" /></div>
+            <div class="col-12"><input asp-for="NewMedication.Description" class="form-control" placeholder="Описание (по желание)" /></div>
+            <div class="col-12"><button type="submit" class="btn btn-primary">Добави</button></div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,81 @@
+@model ExaminationViewModel
+@{
+    ViewData["Title"] = "Нов преглед";
+    var a = Model.Appointment;
+}
+
+<h1 class="mb-2">@ViewData["Title"]</h1>
+<p class="text-muted mb-4">
+    @a.PetName (@a.SpeciesName), собственик @a.OwnerName — час @DisplayText.DateTime(a.StartsAt)
+    · <a asp-controller="Pets" asp-action="Details" asp-route-id="@a.PetId">досие</a>
+</p>
+
+<form asp-action="Create" method="post" class="col-lg-8">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <input type="hidden" asp-for="Input.AppointmentId" />
+
+    <div class="mb-3">
+        <label asp-for="Input.Complaint" class="form-label"></label>
+        <textarea asp-for="Input.Complaint" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Input.Complaint" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Input.Diagnosis" class="form-label"></label>
+        <textarea asp-for="Input.Diagnosis" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Input.Diagnosis" class="text-danger"></span>
+    </div>
+    <div class="mb-4">
+        <label asp-for="Input.Notes" class="form-label"></label>
+        <textarea asp-for="Input.Notes" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Input.Notes" class="text-danger"></span>
+    </div>
+
+    <fieldset class="border rounded p-3 mb-4">
+        <legend class="float-none w-auto px-2 fs-6 fw-semibold">Рецепта (по желание)</legend>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.MedicationId" class="form-label"></label>
+                <select asp-for="Input.MedicationId" class="form-select"
+                        asp-items="@(new SelectList(Model.Medications, nameof(NamedItem.Id), nameof(NamedItem.Name)))">
+                    <option value="">— без медикамент —</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.Dosage" class="form-label"></label>
+                <input asp-for="Input.Dosage" class="form-control" placeholder="напр. 1 таблетка 2 пъти дневно" />
+                <span asp-validation-for="Input.Dosage" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Input.Instructions" class="form-label"></label>
+                <input asp-for="Input.Instructions" class="form-control" />
+                <span asp-validation-for="Input.Instructions" class="text-danger"></span>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset class="border rounded p-3 mb-4">
+        <legend class="float-none w-auto px-2 fs-6 fw-semibold">Ваксинация (по желание)</legend>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="Input.VaccineId" class="form-label"></label>
+                <select asp-for="Input.VaccineId" class="form-select"
+                        asp-items="@(new SelectList(Model.Vaccines, nameof(NamedItem.Id), nameof(NamedItem.Name)))">
+                    <option value="">— без ваксина —</option>
+                </select>
+                <div class="form-text">Датата на следващата доза се изчислява автоматично.</div>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Input.BatchNumber" class="form-label"></label>
+                <input asp-for="Input.BatchNumber" class="form-control" />
+                <span asp-validation-for="Input.BatchNumber" class="text-danger"></span>
+            </div>
+        </div>
+    </fieldset>
+
+    <button type="submit" class="btn btn-primary">Запиши прегледа</button>
+    <a class="btn btn-link" asp-controller="Appointments" asp-action="Schedule" asp-route-date="@a.StartsAt.ToString("yyyy-MM-dd")">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

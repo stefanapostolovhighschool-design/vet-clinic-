@@ -42,7 +42,13 @@ else
                         <td>@a.OwnerName</td>
                         <td>@(a.Reason ?? "—")</td>
                         <td><span class="badge @DisplayText.StatusBadge(a.Status)">@DisplayText.Status(a.Status)</span></td>
-                        <td class="text-end text-nowrap"></td>
+                        <td class="text-end text-nowrap">
+                            @if (a.Status == AppointmentStatus.Scheduled && !a.HasExamination && Model.Date <= DateOnly.FromDateTime(DateTime.Today))
+                            {
+                                <a class="btn btn-sm btn-primary" asp-controller="Examinations" asp-action="Create" asp-route-appointmentId="@a.Id">Преглед</a>
+                            }
+                            <a class="btn btn-sm btn-outline-secondary" asp-controller="Pets" asp-action="Details" asp-route-id="@a.PetId">Досие</a>
+                        </td>
                     </tr>
                 }
             </tbody>

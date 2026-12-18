@@ -38,6 +38,7 @@ else
                         <td>@DisplayText.Date(pet.DateOfBirth)</td>
                         <td>@(pet.WeightKg is null ? "—" : $"{pet.WeightKg:0.##} кг")</td>
                         <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@pet.Id">Досие</a>
                             <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@pet.Id">Редактирай</a>
                             <form class="d-inline" asp-action="Delete" asp-route-id="@pet.Id" method="post"
                                   data-confirm="Да изтрия ли @pet.Name?">
