@@ -1,0 +1,18 @@
+@model PetInputModel
+@{
+    ViewData["Title"] = "Нов любимец";
+}
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+<form asp-action="Create" method="post" class="col-lg-8">
+    <partial name="_PetForm" model="Model" />
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Запази</button>
+        <a class="btn btn-link" asp-action="Index">Назад</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

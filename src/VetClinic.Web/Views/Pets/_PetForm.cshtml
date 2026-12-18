@@ -1,0 +1,36 @@
+@model PetInputModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="SpeciesId" class="form-label"></label>
+        <select asp-for="SpeciesId" asp-items="ViewBag.Species" class="form-select">
+            <option value="0">— изберете —</option>
+        </select>
+        <span asp-validation-for="SpeciesId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Breed" class="form-label"></label>
+        <input asp-for="Breed" class="form-control" />
+        <span asp-validation-for="Breed" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Sex" class="form-label"></label>
+        <select asp-for="Sex" asp-items="ViewBag.Sexes" class="form-select"></select>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateOfBirth" class="form-label"></label>
+        <input asp-for="DateOfBirth" type="date" class="form-control" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="WeightKg" class="form-label"></label>
+        <input asp-for="WeightKg" type="number" step="0.01" min="0.01" max="999.99" class="form-control" />
+        <span asp-validation-for="WeightKg" class="text-danger"></span>
+    </div>
+</div>

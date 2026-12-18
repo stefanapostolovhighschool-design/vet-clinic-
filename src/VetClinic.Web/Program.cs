@@ -1,6 +1,8 @@
+using System.Globalization;
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.WebEncoders;
 using Microsoft.EntityFrameworkCore;
@@ -82,6 +84,16 @@ namespace VetClinic.Web
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
+
+            // Numbers and dates from forms are always read the same way (12.5, 2026-12-15),
+            // whatever the regional settings of the server are. The views format values for Bulgarian readers.
+            var formCulture = new RequestCulture(CultureInfo.InvariantCulture);
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = formCulture,
+                SupportedCultures = [CultureInfo.InvariantCulture],
+                SupportedUICultures = [CultureInfo.InvariantCulture],
+            });
 
             app.UseHttpsRedirection();
             app.UseRouting();

@@ -1,0 +1,52 @@
+@model IReadOnlyList<PetListItem>
+@{
+    ViewData["Title"] = "Моите любимци";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="mb-0">@ViewData["Title"]</h1>
+    <a class="btn btn-primary" asp-action="Create">Добави любимец</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Все още нямате добавени любимци.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Име</th>
+                    <th>Вид</th>
+                    <th>Порода</th>
+                    <th>Пол</th>
+                    <th>Роден</th>
+                    <th>Тегло</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pet in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@pet.Name</td>
+                        <td>@pet.SpeciesName</td>
+                        <td>@(pet.Breed ?? "—")</td>
+                        <td>@DisplayText.Sex(pet.Sex)</td>
+                        <td>@DisplayText.Date(pet.DateOfBirth)</td>
+                        <td>@(pet.WeightKg is null ? "—" : $"{pet.WeightKg:0.##} кг")</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@pet.Id">Редактирай</a>
+                            <form class="d-inline" asp-action="Delete" asp-route-id="@pet.Id" method="post"
+                                  data-confirm="Да изтрия ли @pet.Name?">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Изтрий</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
