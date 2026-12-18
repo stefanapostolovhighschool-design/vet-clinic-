@@ -55,6 +55,7 @@ namespace VetClinic.Web
                 options.Cookie.SameSite = SameSiteMode.Lax;
                 options.ExpireTimeSpan = TimeSpan.FromHours(8);
                 options.SlidingExpiration = true;
+                options.AccessDeniedPath = "/Home/StatusCode/403";
             });
 
             // Render Bulgarian (Cyrillic) text as-is instead of HTML entities.
@@ -84,6 +85,9 @@ namespace VetClinic.Web
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
+
+            // 404, 403 and other empty error responses get a Bulgarian page.
+            app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}");
 
             // Numbers and dates from forms are always read the same way (12.5, 2026-12-15),
             // whatever the regional settings of the server are. The views format values for Bulgarian readers.
